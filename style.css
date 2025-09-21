@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+
+*{
+    padding: 0;
+    margin: 0;
+    font-family: 'Poppins' , sans-serif;
+    box-sizing: border-box;
+}
+
+button{
+    border: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+body{
+    height: 100vh;
+    display: flex;
+    background: linear-gradient(135deg , #0f2027 , #202643 , #2c3064);
+    color: white;
+}
+
+.app{
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.sidebar{
+    width: 260px;
+    background: #0f0f1ed9;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    border-right: 2px solid rgba(255 , 255 , 255 , 0.1);
+}
+
+.sidebar h1{
+    margin-bottom: 20px;
+    background: linear-gradient(90deg , #00c6ff , #0072ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.sidebar button{
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 20px;
+    color: white;
+    font-weight: 600;
+background: linear-gradient(90deg , #00c6ff , #0072ff);
+}
+
+.sidebar button:hover{
+    transform: scale(1.05);
+}
+
+.note-list{
+    flex: 1;
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 10px;
+}
+
+/* note-item class to javascript */
+.note-item{
+    background: rgba(255 , 255 , 255 , 0.05);
+    padding: 12px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.note-item:hover{
+    background: rgba(0 , 198 , 255 , 0.2);
+    transform: translateX(5px);
+}
+
+.main{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    position: relative;
+}
+
+.note-form{
+    display: none;
+    background: rgba(255 , 255 , 255 , 0.05);
+    padding: 25px;
+    border-radius: 25px;
+    width: 550px;
+    height: 400px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: fadeIn 0.5s ease;
+}
+
+.note-form input , textarea{
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border-radius: 15px;
+    border: none;
+    background: rgba(255 , 255 , 255 , 0.1);
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.note-form textarea{
+    height: 200px;
+}
+
+.note-form input:focus , .note-form textarea:focus{
+    outline: none;
+    box-shadow: 0 0 10px #00c6ff;
+}
+
+.note-form button{
+    width: 100%;
+    padding: 12px;
+    border-radius: 15px;
+    background: linear-gradient(90deg , #00c6ff , #0072ff);
+    font-weight: 600;
+    color: white;
+}
+
+.note-form button:hover{transform: scale(1.05);}
+
+.note-display{
+    background: rgba(255 , 255 , 255 , 0.05);
+    padding: 25px;
+    border-radius: 25px;
+    width: 450px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    animation: fadeIn 0.5s ease;
+    transition: all 0.3s ease;
+}
+/* hidden class to javascript */
+.note-display.hidden{
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.95);
+}
+
+.note-display h2 , p{
+    transition: 0.3s;
+}
+
+.note-actions{
+    display: none;
+    gap: 10px;
+    justify-content: center;
+}
+
+.note-actions button{
+    padding: 8px 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    background: linear-gradient(90deg , #00c6ff , #0072ff);
+    color: white;
+}
+
+.note-actions button:hover{transform: scale(1.05);}
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
